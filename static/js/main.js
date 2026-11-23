@@ -288,6 +288,8 @@ function renderVehicle(vehicle) {
   });
 }
 
+let isLoaded = false
+
 async function reload() {
   const { vehicles = [], info } = await fetch("/api", { headers: { Accept: "application/json" } }).then((r) => r.json());
 
@@ -344,11 +346,16 @@ async function reload() {
       currentVehicles.delete(key)
     }
   }
+
+  if (!isLoaded) {
+    document.getElementById("loader").classList.add("loader--hidden")
+    isLoaded = true
+  }
+
+  setTimeout(() => reload(), 5000);
 }
 
 reload();
-
-setInterval(reload, 5000);
 
 Alpine.data('app', () => ({
   busLayer: true,

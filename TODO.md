@@ -1,3 +1,3 @@
-- mobile
 - advanced filtering
 - show stops for trip
+- `/upcoming-departures` should NOT show arrivals, only departures
