@@ -32,6 +32,13 @@ var headsignMappings map[string]string = map[string]string{
 	"to ballpark":    "To Ballpark",
 }
 
+var routeNameMappings map[string]string = map[string]string{
+	"red line":   "Red Line",
+	"blue line":  "Blue Line",
+	"green line": "Green Line",
+	"s-line":     "S-Line",
+}
+
 func distance(lat1 float64, lng1 float64, lat2 float64, lng2 float64) float64 {
 	radlat1 := float64(math.Pi * lat1 / 180)
 	radlat2 := float64(math.Pi * lat2 / 180)
@@ -175,6 +182,12 @@ func feedifyVehicles(vehicles []*pb.VehiclePosition, header *pb.FeedHeader, rout
 		if trip_headsign.Valid {
 			if mapping, ok := headsignMappings[strings.ToLower(trip_headsign.String)]; ok {
 				trip_headsign.String = mapping
+			}
+		}
+
+		if route_long_name.Valid {
+			if mapping, ok := routeNameMappings[strings.ToLower(route_long_name.String)]; ok {
+				route_long_name.String = mapping
 			}
 		}
 
