@@ -33,10 +33,11 @@ var headsignMappings map[string]string = map[string]string{
 }
 
 var routeNameMappings map[string]string = map[string]string{
-	"red line":   "Red Line",
-	"blue line":  "Blue Line",
-	"green line": "Green Line",
-	"s-line":     "S-Line",
+	"red line":    "Red Line",
+	"blue line":   "Blue Line",
+	"green line":  "Green Line",
+	"s-line":      "S-Line",
+	"frontrunner": "FrontRunner",
 }
 
 func distance(lat1 float64, lng1 float64, lat2 float64, lng2 float64) float64 {
